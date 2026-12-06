@@ -1,0 +1,57 @@
+MODEL nu 22 timestep 0.002 kp [6.95, 13.2, 4.76, 6.62, 0.9, 4.76, 6.62, 0.9, 0.9, 4.76, 6.62, 0.9, 0.9, 4.76, 6.62, 0.9, 0.9, 1.38, 4.76, 6.62, 0.9, 0.9] kv(compiled) [0.3322, 0.4677, 0.1434, 0.1691, 0.0349, 0.1491, 0.1758, 0.0354, 0.0086, 0.1491, 0.1758, 0.0354, 0.0086, 0.1491, 0.1758, 0.0354, 0.0086, 0.029, 0.1491, 0.1758, 0.0354, 0.0086] forcerange [3.3, 3.3, 1.864, 1.864, 0.638, 1.864, 1.864, 0.638, 0.189369, 1.864, 1.864, 0.638, 0.189369, 1.864, 1.864, 0.638, 0.189369, 0.5285, 1.864, 1.864, 0.638, 0.189369]
+FRICTION model {'right_thumb_CMC_FE': 0.132, 'right_thumb_CMC_AA': 0.132, 'right_thumb_MCP_FE': 0.07456, 'right_thumb_MCP_AA': 0.07456, 'right_thumb_IP': 0.01276, 'right_index_MCP_FE': 0.07456, 'right_index_MCP_AA': 0.07456, 'right_index_PIP': 0.01276, 'right_index_DIP': 0.00378738, 'right_middle_MCP_FE': 0.07456, 'right_middle_MCP_AA': 0.07456, 'right_middle_PIP': 0.01276, 'right_middle_DIP': 0.00378738, 'right_ring_MCP_FE': 0.07456, 'right_ring_MCP_AA': 0.07456, 'right_ring_PIP': 0.01276, 'right_ring_DIP': 0.00378738, 'right_pinky_CMC': 0.012, 'right_pinky_MCP_FE': 0.07456, 'right_pinky_MCP_AA': 0.07456, 'right_pinky_PIP': 0.01276, 'right_pinky_DIP': 0.00378738}
+FRICTION measured {'right_thumb_CMC_FE': 0.62, 'right_thumb_CMC_AA': 0.62, 'right_thumb_MCP_FE': 0.32, 'right_thumb_MCP_AA': 0.32, 'right_thumb_IP': 0.07, 'right_index_MCP_FE': 0.35, 'right_index_MCP_AA': 0.35, 'right_index_PIP': 0.11, 'right_index_DIP': 0.03, 'right_middle_MCP_FE': 0.35, 'right_middle_MCP_AA': 0.35, 'right_middle_PIP': 0.11, 'right_middle_DIP': 0.03, 'right_ring_MCP_FE': 0.35, 'right_ring_MCP_AA': 0.35, 'right_ring_PIP': 0.11, 'right_ring_DIP': 0.03, 'right_pinky_CMC': 0.012, 'right_pinky_MCP_FE': 0.35, 'right_pinky_MCP_AA': 0.35, 'right_pinky_PIP': 0.11, 'right_pinky_DIP': 0.03}
+RATIO measured/model {'right_thumb_CMC_FE': 4.7, 'right_thumb_CMC_AA': 4.7, 'right_thumb_MCP_FE': 4.29, 'right_thumb_MCP_AA': 4.29, 'right_thumb_IP': 5.49, 'right_index_MCP_FE': 4.69, 'right_index_MCP_AA': 4.69, 'right_index_PIP': 8.62, 'right_index_DIP': 7.92, 'right_middle_MCP_FE': 4.69, 'right_middle_MCP_AA': 4.69, 'right_middle_PIP': 8.62, 'right_middle_DIP': 7.92, 'right_ring_MCP_FE': 4.69, 'right_ring_MCP_AA': 4.69, 'right_ring_PIP': 8.62, 'right_ring_DIP': 7.92, 'right_pinky_CMC': 1.0, 'right_pinky_MCP_FE': 4.69, 'right_pinky_MCP_AA': 4.69, 'right_pinky_PIP': 8.62, 'right_pinky_DIP': 7.92}
+CONTROL no hand: pull at 3 cm (N) r8 1.04 r10 1.04
+THUMB f 0.6 A gap 0.0035 B gap 0.0083
+THUMB f 0.9 A gap 0.0168 B gap 0.0188
+GRASP (0.6, 'A') thumb q [1.1926, -0.1047, 0.7272, -0.1047, 1.1054] outside firmware soft limits: none
+GRASP (0.6, 'B') thumb q [1.8326, 0.1047, -0.4363, 0.3142, 1.6581] outside firmware soft limits: none
+GRASP (0.9, 'A') thumb q [1.1926, -0.3142, 1.309, 0.3142, 1.6581] outside firmware soft limits: none
+GRASP (0.9, 'B') thumb q [0.5527, 0.1047, 1.309, -0.3142, 1.6581] outside firmware soft limits: none
+PROGRESS A h 0.015 rows 192 elapsed_s 20.6
+PROGRESS A h 0.02 rows 384 elapsed_s 37.9
+PROGRESS A h 0.025 rows 576 elapsed_s 45.5
+PROGRESS B rows 560 elapsed_s 105.3
+A STATUS {'not_held': 332, 'held': 148, 'overlap': 96}
+B STATUS {'trapped': 255, 'not_trapped': 137, 'overlap': 168}
+TABLE | MODE | box dropped | finger escaped by 20 N out / along | median pull out / along (N)
+ROW hold_target        | 15/148 | 63/153  72/102 | 10.32  8.7
+ROW zero_cmd           | 134/148 | 153/153  102/102 | 0.76  0.97
+ROW limp_model         | 77/148 | 153/153  102/102 | 2.66  1.49
+ROW limp_measured      | 58/148 | 148/153  102/102 | 7.3  3.31
+ROW limp_measured_half | 60/148 | 153/153  102/102 | 4.78  2.73
+ROW limp_midas         | 113/148 | 153/153  102/102 | 3.2  1.26
+P1 HOLDS limp_model out freed 153 / 153 drops 77 / 148
+P2 FAILS limp_measured out freed 148 / 153 drops 58 / 148
+P3 FAILS (between) gap out-escape 0.033 drop 0.128
+P4 HOLDS limp_midas out freed 153 / 153 drops 113 / 148
+P5 FAILS hold_target out freed 63 / 153
+P6 mode hold_target drop 0.101 escape_min 0.412 pulls 10.32 8.7 no
+P6 mode zero_cmd drop 0.905 escape_min 1.0 pulls 0.76 0.97 no
+P6 mode limp_model drop 0.52 escape_min 1.0 pulls 2.66 1.49 no
+P6 mode limp_measured drop 0.392 escape_min 0.967 pulls 7.3 3.31 no
+P6 mode limp_measured_half drop 0.405 escape_min 1.0 pulls 4.78 2.73 no
+P6 mode limp_midas drop 0.764 escape_min 1.0 pulls 3.2 1.26 no
+P6 HOLDS: no row does both jobs
+MINE drops by gravity limp_model {'-z': [18, 26], '+z': [13, 22], '-x': [3, 25], '+x': [18, 22], '-y': [15, 20], '+y': [10, 33]} by mass {0.05: [30, 75], 0.15: [47, 73]}
+MINE drops by gravity limp_measured {'-z': [14, 26], '+z': [6, 22], '-x': [4, 25], '+x': [14, 22], '-y': [13, 20], '+y': [7, 33]} by mass {0.05: [25, 75], 0.15: [33, 73]}
+MINE drops by gravity limp_midas {'-z': [18, 26], '+z': [22, 22], '-x': [9, 25], '+x': [16, 22], '-y': [15, 20], '+y': [33, 33]} by mass {0.05: [51, 75], 0.15: [62, 73]}
+LIGHT hold_target out n 153 <=2N 0 <=5N 10 <=10N 29
+LIGHT hold_target along n 102 <=2N 0 <=5N 5 <=10N 52
+LIGHT zero_cmd out n 153 <=2N 148 <=5N 148 <=10N 153
+LIGHT zero_cmd along n 102 <=2N 102 <=5N 102 <=10N 102
+LIGHT limp_model out n 153 <=2N 47 <=5N 142 <=10N 153
+LIGHT limp_model along n 102 <=2N 72 <=5N 100 <=10N 102
+LIGHT limp_measured out n 153 <=2N 19 <=5N 42 <=10N 88
+LIGHT limp_measured along n 102 <=2N 30 <=5N 67 <=10N 95
+LIGHT limp_measured_half out n 153 <=2N 23 <=5N 78 <=10N 146
+LIGHT limp_measured_half along n 102 <=2N 36 <=5N 79 <=10N 98
+LIGHT limp_midas out n 153 <=2N 26 <=5N 148 <=10N 153
+LIGHT limp_midas along n 102 <=2N 89 <=5N 102 <=10N 102
+PAIRED out: freed <= 5 N at model friction but not at measured: 100 of 153 | reverse: 0
+PAIRED drops: model only 20 | measured only 1
+R2 (sealed repeats the set-2 local rows to +-1: drops of 148, out of 153, along of 102) HOLDS {'hold_target': (15, 63, 72), 'zero_cmd': (134, 153, 102), 'limp_model': (77, 153, 102), 'limp_measured': (58, 148, 102), 'limp_measured_half': (60, 153, 102), 'limp_midas': (113, 153, 102)}
+RENDER box {'h': 0.015, 'mass': 0.15, 'f': 0.9, 'thumb': 'A', 'k': 2} dropped {'hold_target': False, 'zero_cmd': True, 'limp_model': True, 'limp_measured': False} nq 29
+RENDER finger {'r': 0.008, 'f': 0.9, 'thumb': 'A', 'k': 0.0, 'shift': 0.015} esc {'hold_target': None, 'zero_cmd': 6.9, 'limp_model': 7.66, 'limp_measured': None}
+ELAPSED_TOTAL_S 105.8
